@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Faktorisering og Perfekt Tallsjekk</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f9f9f9;
+      padding: 40px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+    }
+    #resultat {
+      margin-top: 20px;
+      font-size: 18px;
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>Faktoriser tall og sjekk om det er perfekt</h1>
+  <p>Skriv inn et positivt heltall:</p>
+  <input type="number" id="tallInput" placeholder="f.eks. 28">
+  <button onclick="analyserTall()">Analyser</button>
+
+  <div id="resultat"></div>
+
+  <script>
+    function primtallsfaktorer(n) {
+      const faktorer = [];
+      let d = 2;
+      while (n > 1) {
+        while (n % d === 0) {
+          faktorer.push(d);
+          n /= d;
+        }
+        d++;
+        if (d * d > n && n > 1) {
+          faktorer.push(n);
+          break;
+        }
+      }
+      return faktorer;
+    }
+
+    function erPerfektTall(n) {
+      let sum = 0;
+      for (let i = 1; i <= n / 2; i++) {
+        if (n % i === 0) {
+          sum += i;
+        }
+      }
+      return sum === n;
+    }
+
+    function analyserTall() {
+      const input = parseInt(document.getElementById("tallInput").value);
+      const resultatDiv = document.getElementById("resultat");
+
+      if (isNaN(input) || input < 1) {
+        resultatDiv.innerHTML = "Vennligst skriv inn et gyldig positivt heltall.";
+        return;
+      }
+
+      const faktorer = primtallsfaktorer(input);
+      const perfekt = erPerfektTall(input);
+
+      resultatDiv.innerHTML = `
+        <strong>Primtallsfaktorer:</strong> ${faktorer.join(" × ")}<br>
+        <strong>${input}</strong> er ${perfekt ? "" : "ikke "}et perfekt tall.
+      `;
+    }
+  </script>
+</body>
+</html>

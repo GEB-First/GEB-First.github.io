@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Neste Primtall og Mersenne-primtall</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f0f0f0;
+      padding: 40px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+    }
+    #resultat {
+      margin-top: 20px;
+      font-size: 18px;
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>Finn neste primtall og Mersenne-primtall</h1>
+  <p>Skriv inn et heltall:</p>
+  <input type="number" id="tallInput" placeholder="f.eks. 1000">
+  <button onclick="finnNeste()">Søk</button>
+
+  <div id="resultat"></div>
+
+  <script>
+    function erPrimtall(n) {
+      if (n < 2) return false;
+      for (let i = 2; i <= Math.sqrt(n); i++) {
+        if (n % i === 0) return false;
+      }
+      return true;
+    }
+
+    function nestePrimtall(start) {
+      let n = start + 1;
+      while (!erPrimtall(n)) {
+        n++;
+      }
+      return n;
+    }
+
+    function nesteMersennePrimtall(start) {
+      let p = 2;
+      while (true) {
+        let m = 2 ** p - 1;
+        if (m > start && erPrimtall(p) && erPrimtall(m)) {
+          return m;
+        }
+        p++;
+        if (p > 100000) break; // sikkerhetsgrense
+      }
+      return "Ikke funnet innen rimelig tid";
+    }
+
+    function finnNeste() {
+      const input = parseInt(document.getElementById("tallInput").value);
+      const resultatDiv = document.getElementById("resultat");
+
+      if (isNaN(input) || input < 1) {
+        resultatDiv.innerHTML = "Vennligst skriv inn et gyldig positivt heltall.";
+        return;
+      }
+
+      const nestePrim = nestePrimtall(input);
+      const nesteMersenne = nesteMersennePrimtall(input);
+
+      resultatDiv.innerHTML = `
+        Neste primtall etter ${input} er <strong>${nestePrim}</strong>.<br>
+        Neste Mersenne-primtall etter ${input} er <strong>${nesteMersenne}</strong>.
+      `;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Tallsjekker</title>
+  <style>
+    body { font-family: sans-serif; padding: 40px; background: #f0f0f0; }
+    input, button { padding: 10px; font-size: 16px; }
+    #resultat { margin-top: 20px; background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body>
+  <h1>Tallsjekker</h1>
+  <p>Skriv inn et positivt heltall:</p>
+  <input type="number" id="tallInput" placeholder="f.eks. 60">
+  <button onclick="analyserTall()">Analyser</button>
+  <div id="resultat"></div>
+
+  <script>
+    function erPrimtall(n) {
+      if (n < 2) return false;
+      for (let i = 2; i <= Math.sqrt(n); i++) {
+        if (n % i === 0) return false;
+      }
+      return true;
+    }
+
+    function erSemiprimtall(n) {
+      for (let i = 2; i <= Math.sqrt(n); i++) {
+        if (n % i === 0) {
+          let j = n / i;
+          if (erPrimtall(i) && erPrimtall(j)) return true;
+        }
+      }
+      return false;
+    }
+
+    function erMersennePrimtall(n) {
+      let p = Math.log2(n + 1);
+      return Number.isInteger(p) && erPrimtall(p) && erPrimtall(n);
+    }
+
+    function erPerfektTall(n) {
+      let sum = 0;
+      for (let i = 1; i <= n / 2; i++) {
+        if (n % i === 0) sum += i;
+      }
+      return sum === n;
+    }
+
+    function antallDelere(n) {
+      let count = 0;
+      for (let i = 1; i <= n; i++) {
+        if (n % i === 0) count++;
+      }
+      return count;
+    }
+
+    function erHøytSammensatt(n) {
+      let maxDiv = 0;
+      for (let i = 1; i < n; i++) {
+        if (antallDelere(i) > maxDiv) {
+          maxDiv = antallDelere(i);
+        }
+      }
+      return antallDelere(n) > maxDiv;
+    }
+
+    function analyserTall() {
+      const input = parseInt(document.getElementById("tallInput").value);
+      const resultatDiv = document.getElementById("resultat");
+
+      if (isNaN(input) || input < 1) {
+        resultatDiv.innerHTML = "Vennligst skriv inn et gyldig positivt heltall.";
+        return;
+      }
+
+      const prim = erPrimtall(input);
+      const semi = erSemiprimtall(input);
+      const mersenne = erMersennePrimtall(input);
+      const perfekt = erPerfektTall(input);
+      const høySammensatt = erHøytSammensatt(input);
+
+      resultatDiv.innerHTML = `
+        <strong>${input}</strong> er ${prim ? "" : "ikke "}et primtall.<br>
+        <strong>${input}</strong> er ${semi ? "" : "ikke "}et semiprimtall.<br>
+        <strong>${input}</strong> er ${mersenne ? "" : "ikke "}et Mersenne-primtall.<br>
+        <strong>${input}</strong> er ${perfekt ? "" : "ikke "}et perfekt tall.<br>
+        <strong>${input}</strong> er ${høySammensatt ? "" : "ikke "}et høyt sammensatt tall (antiprimtall).
+      `;
+    }
+  </script>
+</body>
+</html>
